@@ -1,0 +1,9 @@
+[
+  { "name": "theme_info", "theme_name": "Hotaru（見本）", "theme_version": "1.1.0", "theme_author": "見本（架空）" },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "t:settings_schema.cart.free_shipping_threshold", "info": "t:settings_schema.cart.free_shipping_info", "default": 5000 }
+    ]
+  }
+]

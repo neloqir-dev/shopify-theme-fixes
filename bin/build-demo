@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# デモのページを docs/ に書き出す。直す前（before）と直したあと（after）を、同じ架空のデータで描画する。
+require "fileutils"
+require_relative "../lib/theme_renderer"
+require_relative "../lib/store"
+
+root = File.expand_path("..", __dir__)
+data = Store.load
+pages = { "plate" => "やちむん 5寸皿", "bowl" => "セールの茶わん", "mug" => "予約のマグ", "dachibin" => "売り切れの抱瓶" }
+banner = lambda do |which, file|
+  other = which == "before" ? "after" : "before"
+  label = which == "before" ? "直す前" : "直したあと"
+  %(<div class="demo-bar" role="note"><strong>見本（架空のデータ）</strong>・いま見ているのは<b>#{label}</b>のテーマ。) +
+    %(<a href="../#{other}/#{file}">#{other == 'before' ? '直す前' : '直したあと'}を見る</a>・<a href="../index.html">説明に戻る</a></div>)
+end
+%w[before after].each do |which|
+  out = File.join(root, "docs", which)
+  FileUtils.mkdir_p(File.join(out, "assets"))
+  r = ThemeRenderer.new(File.join(root, which == "after" ? "theme" : "before"))
+  FileUtils.cp(File.join(r.dir, "assets", "base.css"), File.join(out, "assets", "base.css"))
+  write = lambda do |file, html|
+    html = html.gsub("//cdn.example.invalid/hotaru/", "../images/")
+               .sub("<body>", "<body>\n#{banner.(which, file)}")
+               .sub("</body>", %(<link rel="stylesheet" href="../demo.css">\n<script src="../demo.js"></script>\n</body>))
+               .gsub('href="index.html"', 'href="../index.html"')
+    File.write(File.join(out, file), html)
+  end
+  pages.each_key do |h|
+    write.("#{h}.html", r.render("product", "product" => Store.product(data, h), "cart" => Store.cart(data), "shop" => data["shop"]))
+  end
+  write.("cart.html", r.render("cart", "cart" => Store.cart(data), "shop" => data["shop"]))
+end
+puts "docs/before と docs/after に #{pages.size + 1} ページずつ書きました"

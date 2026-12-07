@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} | {{ shop.name }}</title>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="{{ routes.root_url }}">{{ shop.name }}</a>
+    <a class="cart-link" href="{{ routes.cart_url }}">{{ 'general.cart' | t }}（{{ cart.item_count }}）</a>
+  </header>
+  <main id="MainContent">
+    {{ content_for_layout }}
+  </main>
+  <footer class="site-footer">{{ 'general.footer_note' | t }}</footer>
+</body>
+</html>

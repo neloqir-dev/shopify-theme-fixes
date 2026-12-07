@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# 使い方：bin/check [テーマのフォルダ]（初めは theme）
+require_relative "../lib/theme_lint"
+dir = File.expand_path(ARGV[0] || "theme", File.join(__dir__, ".."))
+problems = ThemeLint.run(dir)
+if problems.empty?
+  puts "#{File.basename(dir)}：問題は見つかりませんでした"
+else
+  puts "#{File.basename(dir)}：#{problems.size} 件"
+  problems.each { |p| puts "  - #{p}" }
+  exit 1
+end

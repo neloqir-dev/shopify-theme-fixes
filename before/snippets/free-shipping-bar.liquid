@@ -1,0 +1,13 @@
+{%- comment -%} 送料無料まであといくら。 {%- endcomment -%}
+{%- assign threshold = settings.free_shipping_threshold -%}
+{%- if threshold > 0 -%}
+  {%- assign remaining = threshold | minus: cart.total_price -%}
+  <div class="free-shipping" role="status">
+    {%- if remaining > 0 -%}
+      {%- capture amount -%}¥{{ remaining }}{%- endcapture -%}
+      {{ 'cart.free_shipping.remaining' | t: amount: amount }}
+    {%- else -%}
+      {{ 'cart.free_shipping.reached' | t }}
+    {%- endif -%}
+  </div>
+{%- endif -%}

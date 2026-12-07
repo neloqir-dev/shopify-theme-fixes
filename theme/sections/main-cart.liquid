@@ -1,0 +1,34 @@
+<section class="cart">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {%- if section.settings.show_free_shipping -%}
+    {% render 'free-shipping-bar', cart: cart, settings: settings %}
+  {%- endif -%}
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'cart.empty' | t }}</p>
+  {%- else -%}
+    <table class="cart__items">
+      <caption class="visually-hidden">{{ 'cart.title' | t }}</caption>
+      <thead><tr><th scope="col">{{ 'cart.product' | t }}</th><th scope="col">{{ 'cart.quantity' | t }}</th><th scope="col">{{ 'cart.line_total' | t }}</th></tr></thead>
+      <tbody>
+        {%- for item in cart.items -%}
+          <tr>
+            <td>{{ item.product.title | escape }}{% unless item.product.has_only_default_variant %}<br><small>{{ item.variant.title | escape }}</small>{% endunless %}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p class="cart__total">{{ 'cart.total' | t }}：<strong>{{ cart.total_price | money }}</strong>（{{ 'products.price.tax_included' | t }}）</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.name",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_free_shipping", "label": "t:sections.main-cart.settings.show_free_shipping", "default": true }
+  ]
+}
+{% endschema %}

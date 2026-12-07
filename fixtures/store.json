@@ -1,0 +1,62 @@
+{
+  "_note": "見本（架空のデータ）。値段は Shopify と同じく「通貨のいちばん小さい単位」（1円 = 100）。",
+  "shop": { "name": "やちむん工房 ほたる（架空）" },
+  "products": {
+    "plate": {
+      "title": "やちむん 5寸皿",
+      "handle": "plate",
+      "available": true,
+      "has_only_default_variant": false,
+      "description": "<p>ぽってりとした5寸（約15cm）のお皿です。取り皿にも、ケーキ皿にも。</p>",
+      "images": [
+        { "src": "//cdn.example.invalid/hotaru/plate-blue.svg", "width": 1600, "height": 1200, "alt": "青い唐草の5寸皿を、上から見たところ" },
+        { "src": "//cdn.example.invalid/hotaru/plate-amber.svg", "width": 1600, "height": 1200, "alt": "" }
+      ],
+      "variants": [
+        { "id": 4101, "title": "青", "sku": "PL-5-BL", "price": 330000, "compare_at_price": null, "available": false, "inventory_quantity": 0, "inventory_management": "shopify", "inventory_policy": "deny" },
+        { "id": 4102, "title": "飴色", "sku": "PL-5-AM", "price": 330000, "compare_at_price": null, "available": true, "inventory_quantity": 4, "inventory_management": "shopify", "inventory_policy": "deny" }
+      ],
+      "selected_variant_id": 4102
+    },
+    "bowl": {
+      "title": "マカイ \"うりずん\" 茶わん",
+      "handle": "bowl",
+      "available": true,
+      "has_only_default_variant": true,
+      "description": "<p>春の若葉の色の釉薬です。窯出しの数が少ないため、セールの値段にしています。</p>",
+      "images": [{ "src": "//cdn.example.invalid/hotaru/bowl.svg", "width": 1600, "height": 1200, "alt": "若葉の色の茶わん" }],
+      "variants": [
+        { "id": 4201, "title": "Default Title", "sku": "BW-URI", "price": 198000, "compare_at_price": 264000, "available": true, "inventory_quantity": 7, "inventory_management": "shopify", "inventory_policy": "deny" }
+      ]
+    },
+    "mug": {
+      "title": "線彫りのマグ",
+      "handle": "mug",
+      "available": true,
+      "has_only_default_variant": true,
+      "description": "<p>いまは在庫がありません。ご注文を受けてから焼きます（予約）。</p>",
+      "images": [{ "src": "//cdn.example.invalid/hotaru/mug.svg", "width": 1600, "height": 1200, "alt": "線彫りの模様のマグ" }],
+      "variants": [
+        { "id": 4301, "title": "Default Title", "sku": "MG-SEN", "price": 286000, "compare_at_price": 286000, "available": true, "inventory_quantity": 0, "inventory_management": "shopify", "inventory_policy": "continue" }
+      ]
+    },
+    "dachibin": {
+      "title": "抱瓶（だちびん）",
+      "handle": "dachibin",
+      "available": false,
+      "has_only_default_variant": true,
+      "description": "<p>腰に下げる、三日月の形の瓶です。今季の分は売り切れました。</p>",
+      "images": [{ "src": "//cdn.example.invalid/hotaru/dachibin.svg", "width": 1600, "height": 1200, "alt": "三日月の形の抱瓶" }],
+      "variants": [
+        { "id": 4401, "title": "Default Title", "sku": "DB-01", "price": 1540000, "compare_at_price": null, "available": false, "inventory_quantity": 0, "inventory_management": "shopify", "inventory_policy": "deny" }
+      ]
+    }
+  },
+  "cart": {
+    "currency": { "iso_code": "JPY" },
+    "items": [
+      { "product_handle": "bowl", "variant_id": 4201, "quantity": 1 },
+      { "product_handle": "mug", "variant_id": 4301, "quantity": 1 }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main-product": { "name": "商品の情報", "settings": { "max_images": "出す画像の数" } },
+    "main-cart": { "name": "カート", "settings": { "show_free_shipping": "送料無料まであといくらを出す" } }
+  },
+  "settings_schema": {
+    "cart": { "name": "カート", "free_shipping_threshold": "送料無料になる金額（円）", "free_shipping_info": "0 にすると出しません" }
+  }
+}

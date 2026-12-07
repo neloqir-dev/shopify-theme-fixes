@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": { "max_images": 3 } }
+  },
+  "order": ["main"]
+}

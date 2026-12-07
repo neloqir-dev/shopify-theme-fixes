@@ -1,0 +1,17 @@
+{%- comment -%} 検索エンジン向けの商品の情報（JSON-LD） {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.title }}",
+  "sku": "{{ v.sku }}",
+  "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ v.price }},
+    "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/SoldOut"{% endif %}
+  }
+}
+</script>

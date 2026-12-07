@@ -1,0 +1,4 @@
+.demo-bar { background: #222; color: #fff; font-size: 13px; padding: 8px 16px; text-align: center; line-height: 1.6; }
+.demo-bar a { color: #ffd98a; margin-left: 8px; }
+.demo-bar b { color: #9fe0c8; }
+.demo-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; max-width: 90vw; }

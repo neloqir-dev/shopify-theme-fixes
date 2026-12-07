@@ -1,0 +1,17 @@
+{%- comment -%} 値段の表示。variant を渡す。 {%- endcomment -%}
+{%- assign on_sale = false -%}
+{%- if variant.compare_at_price -%}
+  {%- assign on_sale = true -%}
+{%- endif -%}
+<div class="price{% if on_sale %} price--sale{% endif %}">
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.price.sale_price' | t }}</span>
+    <span class="price__now">{{ variant.price | money }}</span>
+    <span class="visually-hidden">{{ 'products.price.regular_price' | t }}</span>
+    <s class="price__was">{{ variant.compare_at_price | money }}</s>
+    <span class="badge badge--sale">{{ 'products.price.sale' | t }}</span>
+  {%- else -%}
+    <span class="price__now">{{ variant.price | money }}</span>
+  {%- endif -%}
+  <span class="price__tax">{{ 'products.price.tax_included' | t }}</span>
+</div>

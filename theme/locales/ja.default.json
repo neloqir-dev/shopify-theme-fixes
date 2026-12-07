@@ -1,0 +1,19 @@
+{
+  "general": { "cart": "カート", "footer_note": "見本（架空のストア）。実在の店・商品ではありません。" },
+  "products": {
+    "add_to_cart": "カートに入れる",
+    "sold_out": "売り切れ",
+    "variant_label": "色",
+    "preorder_note": "いまは在庫がありません。ご注文のあとに焼くので、お届けまで3週間ほどかかります（予約）。",
+    "price": { "sale": "セール", "sale_price": "セールの値段", "regular_price": "元の値段", "tax_included": "税込み" }
+  },
+  "cart": {
+    "title": "カート",
+    "empty": "カートは空です。",
+    "product": "商品",
+    "quantity": "数",
+    "line_total": "小計",
+    "total": "合計",
+    "free_shipping": { "remaining": "あと {{ amount }} で送料無料です。", "reached": "送料無料になりました。" }
+  }
+}

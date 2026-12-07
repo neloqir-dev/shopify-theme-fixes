@@ -1,0 +1,59 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<section class="product">
+  <div class="product__media">
+    {%- for image in product.images limit: section.settings.max_images -%}
+      {%- comment -%}
+        直したこと：image_url + image_tag で srcset と width・height を出す（読みこみ中に画面がずれない）。
+        1枚目は最初に見える所なので遅らせない。2枚目からは lazy。alt は画像の説明か商品名。
+      {%- endcomment -%}
+      {%- if forloop.first -%}
+        {{ image | image_url: width: 1200 | image_tag: sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'product__image' }}
+      {%- else -%}
+        {{ image | image_url: width: 800 | image_tag: sizes: '(min-width: 990px) 25vw, 50vw', class: 'product__thumb' }}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="product__info">
+    <h1 class="product__title">{{ product.title | escape }}</h1>
+    {% render 'price', variant: current %}
+    <form method="post" action="{{ routes.cart_add_url }}" class="product-form">
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+      {%- else -%}
+        <label for="variant-{{ section.id }}">{{ 'products.variant_label' | t }}</label>
+        <select id="variant-{{ section.id }}" name="id">
+          {%- for v in product.variants -%}
+            <option value="{{ v.id }}"{% if v.id == current.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+              {{ v.title | escape }}{% unless v.available %}（{{ 'products.sold_out' | t }}）{% endunless %}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+      {%- comment -%}
+        直したこと：買えるかどうかは variant.available で決める。
+        在庫が0でも「在庫切れでも売る（予約）」の設定なら買える。在庫を数えていない商品も買える。
+      {%- endcomment -%}
+      {%- if current.available -%}
+        {%- if current.inventory_management and current.inventory_quantity <= 0 -%}
+          <p class="note">{{ 'products.preorder_note' | t }}</p>
+        {%- endif -%}
+        <button type="submit" name="add" class="button">{{ 'products.add_to_cart' | t }}</button>
+      {%- else -%}
+        <button type="button" class="button" disabled>{{ 'products.sold_out' | t }}</button>
+      {%- endif -%}
+    </form>
+    <div class="product__description">{{ product.description }}</div>
+  </div>
+</section>
+{% render 'product-jsonld', product: product, cart: cart %}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "range", "id": "max_images", "label": "t:sections.main-product.settings.max_images", "min": 1, "max": 6, "step": 1, "default": 3 }
+  ]
+}
+{% endschema %}

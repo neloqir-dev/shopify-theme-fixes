@@ -1,0 +1,21 @@
+{%- comment -%}
+  検索エンジン向けの商品の情報（JSON-LD）。
+  直したこと：文字は必ず json フィルターを通す（商品名に " があると、JSON が壊れていた）。
+  値段は「円」に直して出す（subunit のまま出すと 100 倍になる）。
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "sku": {{ v.sku | json }},
+  "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ v.price | divided_by: 100.0 | json }},
+    "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/SoldOut"{% endif %}
+  }
+}
+</script>

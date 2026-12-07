@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify のテーマの直し（見本・架空のストア）</title>
+<style>
+:root { --ink: #23201c; --sub: #6a6259; --line: #e2dbd0; --bg: #faf7f2; --accent: #1e4f6e; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; }
+.demo-bar { background: #222; color: #fff; font-size: 13px; padding: 8px 16px; text-align: center; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 24px; margin: 0 0 8px; }
+.lead { margin: 0 0 20px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--line); }
+thead th { background: #f2ede4; font-size: 13px; }
+td .file { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--sub); }
+a { color: var(--accent); }
+.links a { display: inline-block; margin: 2px 8px 2px 0; white-space: nowrap; }
+.note { color: var(--sub); font-size: 14px; }
+@media (max-width: 700px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 2px solid var(--line); }
+  td { border: 0; padding: 6px 12px; }
+  td:first-child { padding-top: 12px; font-weight: 700; }
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><strong>見本（架空のデータ）</strong>：ストア・商品・値段はすべて架空です。Shopify にはつないでいません。</div>
+<main>
+  <h1>Shopify のテーマの直し（Liquid）</h1>
+  <p class="lead">架空の器の店「やちむん工房 ほたる」のテーマで見つかった5つの不具合を直しました。下のリンクで、<strong>直す前と直したあとを、同じデータで</strong>見比べられます。ページは、Shopify が出している Liquid の本体（liquid gem）で、手元で描画したものです。</p>
+  <table>
+    <thead><tr><th scope="col">直したこと</th><th scope="col">直す前に起きていたこと</th><th scope="col">見比べる</th></tr></thead>
+    <tbody>
+      <tr><td>送料無料まであといくら<span class="file">snippets/free-shipping-bar.liquid</span></td><td>カートの合計は「1円 = 100」の単位で入っているのに、設定の「5000円」とそのまま比べていた。4,840円でも「送料無料になりました」と出ていた</td><td class="links"><a href="before/cart.html">直す前</a><a href="after/cart.html">直したあと</a></td></tr>
+      <tr><td>在庫0でも予約を受ける商品<span class="file">sections/main-product.liquid</span></td><td>買えるかを在庫の数で決めていたので、「在庫切れでも売る」設定のマグが「売り切れ」になっていた</td><td class="links"><a href="before/mug.html">直す前</a><a href="after/mug.html">直したあと</a></td></tr>
+      <tr><td>セールの表示<span class="file">snippets/price.liquid</span></td><td>「元の値段」が今の値段と同じでも「セール」と出ていた</td><td class="links"><a href="before/mug.html">直す前</a><a href="after/mug.html">直したあと</a></td></tr>
+      <tr><td>検索エンジン向けの情報（JSON-LD）<span class="file">snippets/product-jsonld.liquid</span></td><td>商品名に「"」があると JSON が壊れていた。値段が100倍で出ていた（ページのソースで見られます）</td><td class="links"><a href="before/bowl.html">直す前</a><a href="after/bowl.html">直したあと</a></td></tr>
+      <tr><td>商品の画像<span class="file">sections/main-product.liquid</span></td><td>幅 2000 の画像を1枚だけ、alt・幅・高さなしで出し、最初に見える1枚目まで遅らせて読んでいた（スマートフォンで重く、読みこみ中に画面がずれる）</td><td class="links"><a href="before/plate.html">直す前</a><a href="after/plate.html">直したあと</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">ほかのページ：<a href="after/dachibin.html">売り切れの商品（直したあと）</a>。「カートに入れる」は、デモでは何もしません。</p>
+</main>
+</body>
+</html>

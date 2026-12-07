@@ -1,0 +1,17 @@
+{%- comment -%}
+  送料無料まであといくら。
+  直したこと：cart.total_price は「通貨のいちばん小さい単位」で入っている（円は 1円 = 100）。
+  設定の金額（円）を 100 倍してから比べ、表示は money フィルターに任せる。
+{%- endcomment -%}
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- if threshold > 0 -%}
+  {%- assign remaining = threshold | minus: cart.total_price -%}
+  <div class="free-shipping" role="status">
+    {%- if remaining > 0 -%}
+      {%- capture amount -%}{{ remaining | money }}{%- endcapture -%}
+      {{ 'cart.free_shipping.remaining' | t: amount: amount }}
+    {%- else -%}
+      {{ 'cart.free_shipping.reached' | t }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
